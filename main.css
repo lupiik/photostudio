@@ -1,0 +1,271 @@
+html {
+    scrollbar-gutter: stable;
+}
+
+body{
+    overflow-y: scroll; 
+    padding: 0;
+    margin: 0;
+    background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url('img/fon.jpg') ;
+    background-attachment: fixed;
+}
+h1,h2,h3,h4, p, a, div, ul, li{
+    font-family: 'HeaderFont', sans-serif ;
+    text-decoration: none;
+    list-style: none;
+}
+/* ШАПКА */
+header{
+    background-color: rgba(89, 45, 0 , 0.8);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logoSpisok{
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 0 10px 0 0;
+}
+.logo{
+    /* border: 1px red solid;    */
+    height: 100px;
+    display: flex;
+}  
+.textlogo{
+    font-size: 24px;
+    color: aliceblue;
+    transition: color 0.3s ease;
+}
+.textlogo:hover{
+color: #d1bfae;
+}
+
+.imgLogo{
+    padding: 0 0 0 2cm;
+}
+/* ВЫБОР СТУДИИ */
+.Klor{
+    color: aliceblue;
+    margin: 100px 0 0 100px;  
+}
+.textKLor{
+    font-size: 40px;
+
+}
+.opKlor{
+    font-size: 20px;
+    width: 700px;
+}
+.ddd{
+
+    background-color:antiquewhite ;
+}
+.studio{
+    background-color: rgba(250, 235, 215,0.9);
+    padding: 25px 0 0 0;
+}
+.studioTitle{
+    border-bottom: 1px  rgb(134, 117, 96) solid;
+    font-size: 40px;
+    text-align:center;
+}
+
+.stodioContainer{
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+#prevBtn, #nextBtn{
+    border-radius: 100%;
+    width: 40px;
+    height: 40px;
+    background-color: rgb(180, 162, 139);
+    justify-content: center ;
+    display: flex;
+    align-items: center;
+    font-size: 40px;
+    transition: transform 1s ease;
+    cursor: pointer;
+}
+#prevBtn:hover, #nextBtn:hover{
+    transform: scale(1.2);
+}
+
+.cardStudio{
+    width: 900px;
+    flex-shrink: 0;
+    height: 500px;
+    border-radius: 30px; 
+    scroll-snap-align: center;   
+    transition: 3s ease;
+}
+.FBR{
+    width: 300px;
+    
+}
+#price{
+    font-size: 30px;
+    color: rgb(83, 63, 37);
+
+}
+
+/* НОВИНКИ */
+.new{
+    margin: 100px 0 0 0;
+}
+.new h1{
+    font-size: 40px;
+    text-align: center;
+    border-bottom: 1px  rgb(134, 117, 96) solid;
+}
+.newMain{
+    display: flex;
+    justify-content: center;
+}
+.newGafer{
+    display: flex;
+    flex-direction: column;
+}   
+.newGaferImg{
+    width: 750px;
+    height: 450px;
+}
+.newGafer h2{
+    font-size: 30px;
+    margin:  60px 20px 0 0;
+    text-align: end;
+}
+.newGafer p{
+    line-height: 20px;
+    padding: 0 20px 0 0;
+    margin: 0;
+    font-size: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    justify-content: start;
+}
+.newRoomImg{
+    margin: 90px 0 0 0;
+    width: 750px;
+    height: 450px;
+}
+.newRoom{
+    display: flex;
+    flex-direction: column;
+}
+.newRoom h2{
+    text-align:start;
+    font-size: 30px;
+    margin: 0 0 0 20px;
+}
+.newRoom p{
+    text-align: start;
+    line-height: 20px;
+    padding: 0 0 0 20px;
+    margin: 0;
+    font-size: 25px;
+}
+
+/* ПОДВАЛ */
+footer {
+    background-color: #1a1a1a;  
+    color: #f0f8ff; 
+    padding: 60px 0 20px 0;
+    margin-top: 0;  
+    font-family: 'TextFont', sans-serif;
+}
+
+.footerContainer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;  
+}
+
+.footer-col {
+    flex: 1;  
+    min-width: 200px; 
+}
+
+.brand-col {
+    flex: 1.5;  
+}
+
+.footer-logo {
+    width: 150px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.footer-desc {
+    color: #a0a0a0; 
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.footer-title {
+    font-family: 'TitleFont', sans-serif;
+    font-size: 22px;
+    color: #d1bfae;  
+    margin: 0 0 25px 0;
+    text-transform: uppercase;
+}
+
+.footer-links {
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 15px;
+    color: #a0a0a0;
+    font-size: 16px;
+}
+
+.footer-links a {
+    color: #f0f8ff;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #d1bfae;  
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #333;
+    margin-top: 50px;
+    padding-top: 20px;
+    color: #777;
+    font-size: 14px;
+}
+
+
+
+/* 1. Шрифт для кнопок в шапке */
+@font-face {
+    font-family: 'HeaderFont';
+    src: url('fonts/Source_Serif_4/header-font.ttf') ; 
+}
+
+/* 2. Шрифт для заголовков залов */
+@font-face {
+    font-family: 'TitleFont';
+    src: url('fonts/Montserrat/title-font.ttf') ;
+}
+
+/* 3. Шрифт для мелкого текста */
+@font-face {
+    font-family: 'TextFont';
+    src: url('fonts/Zen_Maru_Gothik/text-font.ttf') ;
+}

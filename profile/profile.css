@@ -1,0 +1,123 @@
+        /* --- СТИЛИ ДЛЯ БЛОКА АВТОРИЗАЦИИ (в стиле фотостудии) --- */
+        
+        .auth-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 130px); /* Высота экрана минус высота твоей шапки */
+            padding: 40px 20px;
+        }
+
+        .auth-container {
+            background: rgba(255, 255, 255, 0.95); /* Почти белый фон карточки, чтобы выделялся на бежевом градиенте */
+            width: 100%;
+            max-width: 450px; 
+            padding: 40px;
+            border-radius: 20px; /* Мягкие углы */
+            box-shadow: 0 15px 35px rgba(89, 45, 0, 0.15); /* Легкая коричневая тень */
+            text-align: center;
+        }
+
+        .auth-container h2 {
+            font-family: 'HeaderFont', sans-serif; /* Твой фирменный шрифт для заголовков */
+            font-size: 32px;
+            color: #592D00; /* Фирменный темно-коричневый цвет */
+            margin-bottom: 10px;
+        }
+
+        .auth-subtitle {
+            font-family: 'TextFont', sans-serif;
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* Кнопки соцсетей */
+        .auth-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            border: none;
+            font-family: 'TextFont', sans-serif; /* Твой шрифт для текста */
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .auth-btn img {
+            position: absolute;
+            left: 20px; 
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+        }
+
+        /* Цвета кнопок под дизайн студии */
+        .btn-google {
+            background: #111;
+            color: #fff;
+        }
+        .btn-google:hover { background: #333; transform: scale(1.02); }
+
+        .btn-secondary {
+            background: rgb(228, 209, 186); /* Бежевый цвет, как у фона оборудования */
+            color: #333;
+        }
+        .btn-secondary:hover { 
+            background: rgb(209, 181, 145); /* Чуть более темный бежевый при наведении */
+            transform: scale(1.02); 
+        }
+
+        /* Разделитель "ИЛИ" */
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #888;
+            font-family: 'TextFont', sans-serif;
+            font-size: 13px;
+            text-transform: uppercase;
+            margin: 25px 0;
+            letter-spacing: 1px;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .auth-divider::before { margin-right: 15px; }
+        .auth-divider::after { margin-left: 15px; }
+
+        /* Ссылки внизу */
+        .auth-footer-links {
+            margin-top: 25px;
+            font-family: 'TextFont', sans-serif;
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .auth-footer-links a {
+            color: #592D00; /* Коричневый цвет для ссылок */
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .auth-footer-links a:hover {
+            color: rgb(209, 181, 145);
+            text-decoration: underline;
+        }
+#main{
+    color: #d1bfae;
+}

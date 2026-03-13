@@ -1,0 +1,247 @@
+/* --- ЛЕКАРСТВО ОТ ГОРИЗОНТАЛЬНОГО СКРОЛЛА --- */
+* {
+    box-sizing: border-box; 
+}
+
+html, body {
+    overflow-x: hidden; 
+    max-width: 100%;
+}
+
+/* --- ПОДКЛЮЧЕНИЕ ШРИФТОВ --- */
+@font-face {
+    font-family: 'HeaderFont';
+    src: url('../fonts/Source_Serif_4/header-font.ttf'); 
+}
+@font-face {
+    font-family: 'TitleFont';
+    src: url('../fonts/Montserrat/title-font.ttf') ;
+}
+@font-face {
+    font-family: 'TextFont';
+    src: url('../fonts/Zen_Maru_Gothik/text-font.ttf');
+}
+
+html {
+    scrollbar-gutter: stable;
+}
+
+h1, h2, h3, h4, p, a, div, ul, li {
+    font-family: 'HeaderFont', sans-serif ;
+    text-decoration: none;
+    list-style: none;
+}
+
+/* --- ОБЩИЕ СТИЛИ --- */
+/* --- ОБЩИЕ СТИЛИ (Исправленный фон) --- */
+body {
+    overflow-y: scroll; 
+    padding: 0;
+    margin: 0;
+    
+    /* 1. Твоя строка с градиентом и путем к фото */
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('../img/Stodio/dressing_room_bg.jpg');
+    
+    /* 2. ВОТ ЭТИ ТРИ СТРОЧКИ НУЖНО ДОБАВИТЬ: */
+    background-repeat: no-repeat;  /* Запрещает картинке повторяться "плиткой" */
+    background-position: center;   /* Центрирует картинку по вертикали и горизонтали */
+    background-size: cover;        /* Масштабирует картинку, чтобы она закрыла весь экран, сохраняя пропорции */
+    
+    /* 3. Твое свойство (оставляем) */
+    background-attachment: fixed; /* Фон не двигается при скролле */
+}
+
+/* ШАПКА 1 В 1 */
+header {
+    background-color: rgba(89, 45, 0 , 0.8);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    z-index: 999;
+    top: 0;
+}
+.logoSpisok {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 0 10px 0 0;
+}
+.logo {
+    height: 100px;
+    display: flex;
+}  
+.textlogo{
+    font-size: 24px;
+    color: aliceblue;
+    transition: color 0.3s ease;
+}
+.textlogo:hover{
+    color: #d1bfae;
+}
+.imgLogo {
+    margin-left: 2cm; 
+    padding: 0;       
+}
+ul a {
+    padding: 0;
+    margin: 0;
+}
+#main {
+    color: rgb(209, 181, 145);
+}
+
+/* --- СТИЛИ ДЛЯ ГРИМЕРКИ --- */
+.makeup-section {
+    max-width: 1400px; /* Жесткая ширина, как ты просила */
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+.section-title {
+    font-family: 'HeaderFont', sans-serif;
+    color: aliceblue;
+    font-size: 35px;
+    margin: 40px 0 30px 0;
+    text-transform: uppercase;
+}
+
+/* Тот самый бежевый фон */
+.makeup-card {
+    background-color: rgb(228, 209, 186); /* Фирменный бежевый */
+    border-radius: 20px;
+    padding: 50px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* Стили для текстов внутри бежевого фона (делаем их темными для читаемости) */
+.makeup-info h3 {
+    font-family: 'TitleFont', sans-serif;
+    font-size: 24px;
+    color: #592D00; /* Темно-коричневый */
+    margin: 0 0 15px 0;
+}
+
+.makeup-info ul {
+    padding-left: 20px;
+    margin-bottom: 25px;
+}
+
+.makeup-info li {
+    font-family: 'TextFont', sans-serif;
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 10px;
+    list-style: disc; /* Точечки у списка */
+}
+
+.highlight-text {
+    font-family: 'TextFont', sans-serif;
+    font-size: 18px;
+    color: #111;
+    background-color: rgba(255, 255, 255, 0.4); /* Легкая белая подложка для выделения */
+    padding: 15px 20px;
+    border-left: 4px solid #592D00; /* Коричневая полоска слева */
+    border-radius: 4px;
+    margin-bottom: 40px;
+}
+
+/* Галерея фотографий */
+.makeup-gallery {
+    display: flex;
+    gap: 30px; /* Расстояние между фото */
+    margin-bottom: 40px;
+}
+
+.makeup-gallery img {
+    width: calc(50% - 15px); /* Каждое фото занимает ровно половину ширины */
+    height: 400px; /* Фиксированная высота, чтобы они были ровными */
+    object-fit: cover; /* Аккуратно заполняет высоту, не сплющивая кадр */
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* Нижний текст */
+.makeup-description p {
+    font-family: 'TextFont', sans-serif;
+    font-size: 18px;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+footer {
+    background-color: #1a1a1a;  
+    color: #f0f8ff; 
+    padding: 60px 0 20px 0;
+    margin-top: 0;  
+    font-family: 'TextFont', sans-serif;
+}
+
+.footerContainer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;  
+}
+
+.footer-col {
+    flex: 1;  
+    min-width: 200px; 
+}
+
+.brand-col {
+    flex: 1.5;  
+}
+
+.footer-logo {
+    width: 150px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.footer-desc {
+    color: #a0a0a0; 
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.footer-title {
+    font-family: 'TitleFont', sans-serif;
+    font-size: 22px;
+    color: #d1bfae;  
+    margin: 0 0 25px 0;
+    text-transform: uppercase;
+}
+
+.footer-links {
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 15px;
+    color: #a0a0a0;
+    font-size: 16px;
+}
+
+.footer-links a {
+    color: #f0f8ff;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #d1bfae;  
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #333;
+    margin-top: 50px;
+    padding-top: 20px;
+    color: #777;
+    font-size: 14px;
+}

@@ -1,0 +1,273 @@
+/* --- ЛЕКАРСТВО ОТ ГОРИЗОНТАЛЬНОГО СКРОЛЛА --- */
+* {
+    box-sizing: border-box; /* Заставляет отступы (padding) не увеличивать ширину элементов */
+}
+
+html, body {
+    overflow-x: hidden; /* Жестко отрезает возможность прокрутки вправо */
+    max-width: 100%;
+}
+
+
+/* --- ПОДКЛЮЧЕНИЕ ШРИФТОВ (с выходом в корневую папку ../) --- */
+@font-face {
+    font-family: 'HeaderFont';
+    src: url('../fonts/Source_Serif_4/header-font.ttf'); /* Поменяй на свои точные названия */
+}
+
+@font-face {
+    font-family: 'TitleFont';
+    src: url('../fonts/Montserrat/title-font.ttf') ;
+}
+
+@font-face {
+    font-family: 'TextFont';
+    src: url('../fonts/Zen_Maru_Gothik/text-font.ttf');
+}
+
+html {
+    scrollbar-gutter: stable;
+}
+
+h1,h2,h3,h4, p, a, div, ul, li{
+    font-family: 'HeaderFont', sans-serif ;
+    text-decoration: none;
+    list-style: none;
+}
+/* --- ОБЩИЕ СТИЛИ (как на главной) --- */
+body{
+    overflow-y: scroll; 
+    padding: 0;
+    margin: 0;
+    background:linear-gradient( rgb(228, 209, 186),  rgb(151, 135, 115)) ;
+    background-attachment: fixed;
+}
+/* ШАПКА */
+header{
+    background-color: rgba(89, 45, 0 , 0.8);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    z-index: 999;
+    top: 0;
+}
+.logoSpisok{
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 0 10px 0 0;
+}
+.logo{
+    /* border: 1px red solid;    */
+    height: 100px;
+    display: flex;
+}  
+.textlogo{
+    font-size: 24px;
+    color: aliceblue;
+    transition: color 0.3s ease;
+}
+.textlogo:hover{
+    color: #d1bfae;
+}
+.imgLogo {
+    margin-left: 2cm; /* Заменили padding на margin */
+    padding: 0;       /* Обнулили внутренний отступ на всякий случай */
+}
+ul a{
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+}
+
+
+#main{
+    color: rgb(209, 181, 145);
+}
+/* --- СТИЛИ ДЛЯ СТРАНИЦЫ ОБОРУДОВАНИЯ --- */
+
+.equipment-section {
+    max-width: 1400px; /* Ограничиваем ширину, чтобы контент не разъезжался на огромных мониторах */
+    margin: 0 auto;
+    padding: 50px 20px;
+    
+}
+
+.section-title {
+    font-family: 'HeaderFont', sans-serif;
+    color: aliceblue;
+    font-size: 35px;
+    margin: 60px 0 30px 0;
+    text-transform: uppercase;
+    
+}
+
+/* Сетка для 4-х карточек */
+.eq-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 одинаковые колонки */
+    gap: 30px; /* Расстояние между карточками */
+}
+
+/* Сама карточка */
+.eq-card {
+    background-color: transparent; /* УБРАЛИ БЕЛЫЙ ФОН */
+    padding: 0; /* Убрали границы карточки */
+    text-align: left;
+    box-shadow: none; /* УБРАЛИ ТЕНЬ. Теперь дизайн плоский и чистый */
+    transition: transform 1s ease;
+}
+.eq-card:hover {
+    transform: scale(1.08);
+}
+
+.eq-card img {
+    width: 100%;
+    height: 250px; /* Чуть увеличили высоту, чтобы оборудованию не было тесно */
+    object-fit: contain; 
+    background-color:  rgb(228, 209, 186) ;/* ТОТ САМЫЙ БЕЖЕВЫЙ ФОН ПОД ФОТО */
+    border-radius: 15px; /* Аккуратное скругление углов у бежевого фона */
+    padding: 25px; /* Воздух вокруг оборудования внутри бежевого квадрата */
+    margin-bottom: 20px;
+}
+
+.eq-card h3 {
+    font-family: 'TitleFont', sans-serif; /* Шрифт не трогаем */
+    font-size: 18px;
+    color: aliceblue; /* Светлый цвет заголовка, чтобы читался на фоне сайта */
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+}
+
+.eq-card p {
+    font-size: 14px;
+    color: #fff1e3; /* Мягкий бежево-серый цвет для описания */
+    line-height: 1.5;
+    margin: 0;
+}
+
+
+/* --- БЛОК ГАФФЕРА --- */
+
+.gaffer-banner {
+    width: 100%;
+    height: 600px;
+    /* Путь к фото гаффера */
+    background: url('импульсный\ свет/gaffer.jpg') center/cover no-repeat; 
+    border-radius: 30px;
+    display: flex;
+    align-items: center; /* Центрируем контент по вертикали */
+    padding: 0 80px; /* Отступ слева */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.gaffer-content {
+    color: white; /* Текст на картинке будет белым */
+    max-width: 600px;
+
+}
+
+.gaffer-content ul {
+    list-style-type: disc;
+    margin-bottom: 30px;
+    padding-left: 1px;
+}
+
+.gaffer-content li {
+    font-family: 'TitleFont', sans-serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.gaffer-price {
+    color: #e4cac4;
+    font-family: 'TitleFont', sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.gaffer-note {
+    font-family: 'TitleFont', sans-serif;
+    font-size: 18px;
+    font-style: italic;
+    opacity: 0.8; /* Делаем текст чуть прозрачным */
+}
+
+footer {
+    background-color: #1a1a1a;  
+    color: #f0f8ff; 
+    padding: 60px 0 20px 0;
+    margin-top: 0;  
+    font-family: 'TextFont', sans-serif;
+}
+
+.footerContainer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;  
+}
+
+.footer-col {
+    flex: 1;  
+    min-width: 200px; 
+}
+
+.brand-col {
+    flex: 1.5;  
+}
+
+.footer-logo {
+    width: 150px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.footer-desc {
+    color: #a0a0a0; 
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.footer-title {
+    font-family: 'TitleFont', sans-serif;
+    font-size: 22px;
+    color: #d1bfae;  
+    margin: 0 0 25px 0;
+    text-transform: uppercase;
+}
+
+.footer-links {
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 15px;
+    color: #a0a0a0;
+    font-size: 16px;
+}
+
+.footer-links a {
+    color: #f0f8ff;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #d1bfae;  
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #333;
+    margin-top: 50px;
+    padding-top: 20px;
+    color: #777;
+    font-size: 14px;
+}
